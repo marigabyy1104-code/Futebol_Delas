@@ -1,206 +1,184 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Futebol Delas: informação, história, conquistas e representatividade no futebol feminino.">
-  <title>Futebol Delas | A força também entra em campo</title>
-  <style>
-    :root{--bg:#090909;--panel:#141414;--panel2:#1c1c1c;--pink:#ff3f9b;--pink2:#ff78b8;--white:#f7f4f6;--muted:#b9b2b7;--line:#30252c}
-    *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
-    body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);line-height:1.7}
-    a{color:inherit;text-decoration:none}
-    .container{width:min(1120px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:20;background:rgba(9,9,9,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .logo{font-weight:900;font-size:1.35rem;letter-spacing:1px}.logo span{color:var(--pink)}
-    nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-    nav a{font-size:.9rem;color:#e7dfe4;transition:.2s}nav a:hover{color:var(--pink)}
-    .menu-btn{display:none;background:none;color:white;border:1px solid var(--pink);padding:8px 12px;border-radius:8px}
-    .hero{min-height:570px;display:flex;align-items:center;background:radial-gradient(ellipse at 80% 45%,#4b1230 0%,#1b0c14 30%,#090909 70%);border-bottom:1px solid var(--line)}
-    .hero-content{max-width:760px;padding:90px 0}
-    .eyebrow{color:var(--pink2);font-size:.8rem;font-weight:bold;letter-spacing:3px;text-transform:uppercase}
-    h1{font-size:clamp(2.8rem,7vw,5.8rem);line-height:1.02;margin:18px 0}
-    h1 span,.pink{color:var(--pink)}
-    .hero p{font-size:1.12rem;color:#d4cbd1;max-width:650px}
-    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-    .btn{display:inline-block;padding:12px 21px;border-radius:7px;font-weight:bold;border:1px solid var(--pink);transition:.2s}
-    .btn.primary{background:var(--pink);color:#12070d}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
-    section{padding:82px 0;scroll-margin-top:75px}
-    .section-head{max-width:760px;margin-bottom:34px}
-    .section-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:9px 0 14px}
-    .section-head p,.muted{color:var(--muted)}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:23px}
-    .card h3{margin:8px 0;color:var(--white);font-size:1.18rem}
-    .card p{color:var(--muted);font-size:.95rem}
-    .number{font-size:2rem;font-weight:900;color:var(--pink)}
-    .dark-section{background:#101010;border-top:1px solid #211a1f;border-bottom:1px solid #211a1f}
-    .timeline{border-left:2px solid var(--pink);margin-left:8px;padding-left:25px;display:grid;gap:24px}
-    .timeline article{position:relative}.timeline article:before{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:var(--pink);left:-32px;top:8px}
-    .timeline strong{color:var(--pink2);font-size:1.05rem}
-    .players-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .player{background:linear-gradient(145deg,#1a1518,#111);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-    .player-top{height:110px;background:linear-gradient(120deg,#501333,#171017);display:flex;align-items:center;justify-content:center}
-    .initial{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#090909;border:2px solid var(--pink);color:var(--pink);font-size:1.5rem;font-weight:900}
-    .player-body{padding:20px}.player-body h3{font-size:1.2rem}.country{color:var(--pink2);font-size:.82rem;font-weight:bold}
-    .position{display:inline-block;margin:9px 0;padding:4px 9px;background:#321326;color:#ff9ac8;border-radius:20px;font-size:.78rem}
-    .player-body p{font-size:.91rem;color:var(--muted)}
-    .tagline{font-size:.83rem;color:#e9dce4;margin-top:12px}
-    .notice{border-left:4px solid var(--pink);background:#1b1117;padding:22px;border-radius:0 10px 10px 0;color:#e8dce3}
-    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
-    .stat{background:#171217;border:1px solid var(--line);padding:20px;border-radius:10px;text-align:center}
-    .stat b{display:block;font-size:1.8rem;color:var(--pink)}
-    .faq details{background:var(--panel);border:1px solid var(--line);padding:17px 20px;border-radius:9px;margin:10px 0}
-    .faq summary{cursor:pointer;font-weight:bold}.faq details p{color:var(--muted);padding-top:12px}
-    .sources li{margin:10px 0;color:var(--muted)}.sources a{color:var(--pink2);text-decoration:underline}
-    footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.88rem}
-    .toplink{position:fixed;right:18px;bottom:18px;background:var(--pink);color:#160810;padding:10px 14px;border-radius:50%;font-weight:bold}
-    @media(max-width:850px){.grid,.players-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}nav{gap:12px}}
-    @media(max-width:620px){.nav{min-height:68px}.menu-btn{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;background:#0b0b0b;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}nav.open{display:flex}.grid,.players-grid{grid-template-columns:1fr}.hero{min-height:500px}.hero-content{padding:70px 0}section{padding:62px 0}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Futebol Delas — A força também entra em campo</title>
+<meta name="description" content="Portal educativo sobre futebol feminino: história, competições, posições, jogadoras, desigualdade e como valorizar a modalidade.">
+<meta name="theme-color" content="#090909">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Futebol Delas">
+<meta property="og:description" content="A força também entra em campo.">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header>
-  <div class="container nav">
-    <a class="logo" href="#inicio">FUTEBOL<span>DELAS</span></a>
-    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰ Menu</button>
-    <nav id="menu">
-      <a href="#sobre">Sobre</a><a href="#historia">História</a><a href="#desigualdade">Desigualdade</a>
-      <a href="#jogadoras">Jogadoras</a><a href="#conquistas">Conquistas</a><a href="#curiosidades">Curiosidades</a><a href="#fontes">Fontes</a>
-    </nav>
-  </div>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="hd">
+<a class="logo" href="#home">FUTEBOL <span>DELAS</span></a>
+<nav id="nav" aria-label="Principal"><a href="#historia">História</a><a href="#conquistas">Competições</a><a href="#cotidiano">Cotidiano</a><a href="#posicoes">Posições</a><a href="#jogadoras">Jogadoras</a><a href="#desigualdade">Desigualdade</a><a href="#futuro">Futuro</a><a href="#glossario">Glossário</a><a href="#quiz">Quiz</a></nav>
+<button class="ib" id="mb" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">☰</button>
+<button class="ib" id="th" aria-label="Alternar tema claro e escuro">◐</button>
 </header>
+<main id="main">
+<section id="home" class="w hero">
+<div>
+<h1>O futebol feminino não é novidade. Ele sempre esteve em campo.</h1>
+<p>O Futebol Delas é um portal educativo para quem quer conhecer a história, as competições, as jogadoras e os desafios do futebol feminino, e entender como valorizar quem faz esse esporte acontecer.</p>
+<a class="btn" href="#historia">Explore o universo do futebol feminino</a>
+</div>
+<svg id="bl" viewBox="0 0 300 300" role="img" aria-label="Ilustração de uma bola de futebol rosa"></svg>
+</section>
 
-<main>
-  <section class="hero" id="inicio">
-    <div class="container hero-content">
-      <div class="eyebrow">Respeito • História • Representatividade</div>
-      <h1>A força também<br>entra em <span>campo.</span></h1>
-      <p>O futebol feminino tem talento, história, conquistas e milhões de torcedoras e torcedores. Está na hora de conhecer, valorizar e dar visibilidade a quem faz esse esporte acontecer.</p>
-      <div class="actions"><a class="btn primary" href="#jogadoras">Conheça as jogadoras</a><a class="btn" href="#historia">Descubra a história</a></div>
-    </div>
-  </section>
+<section class="w sec rv" aria-labelledby="h-cat">
+<h2 id="h-cat">Por onde começar</h2>
+<ul class="grid">
+<li><h3><a href="#historia">História</a></h3>Como o futebol feminino começou e os marcos que mudaram o jogo.</li>
+<li><h3><a href="#conquistas">Competições</a></h3>Copas, Olimpíadas, campeonatos e os números que contam essa trajetória.</li>
+<li><h3><a href="#jogadoras">Jogadoras</a></h3>Atletas que são referência no Brasil e no mundo.</li>
+<li><h3><a href="#desigualdade">Desigualdade</a></h3>Investimento, mídia, preconceito e como valorizar a modalidade.</li>
+</ul>
+</section>
 
-  <section id="sobre">
-    <div class="container">
-      <div class="section-head"><div class="eyebrow">O que é o projeto?</div><h2>Sobre o <span class="pink">Futebol Delas</span></h2>
-      <p>O Futebol Delas é um espaço informativo dedicado ao futebol feminino. O objetivo é apresentar sua trajetória, destacar atletas importantes e discutir por que as mulheres ainda enfrentam obstáculos para receber o mesmo reconhecimento que os homens no esporte.</p></div>
-      <div class="grid">
-        <article class="card"><div class="number">01</div><h3>Dar visibilidade</h3><p>Mostrar histórias de atletas que inspiram meninas e mulheres a praticar futebol e ocupar espaços no esporte.</p></article>
-        <article class="card"><div class="number">02</div><h3>Informar</h3><p>Reunir conteúdos sobre regras, competições, história, clubes, seleções e desenvolvimento da modalidade.</p></article>
-        <article class="card"><div class="number">03</div><h3>Promover respeito</h3><p>Contribuir para o debate sobre igualdade de oportunidades, investimento, cobertura da mídia e valorização profissional.</p></article>
-      </div>
-    </div>
-  </section>
+<section id="historia" class="w sec rv" aria-labelledby="h-hist">
+<h2 id="h-hist">O que é o futebol feminino e como ele começou?</h2>
+<p>O futebol feminino é o futebol jogado por mulheres, com as mesmas regras básicas da modalidade masculina: dois tempos, gols, impedimento, faltas e cartões. O que muda, muitas vezes, são as condições que elas encontram para jogar.</p>
+<p>Mulheres jogam futebol há muitas décadas. Em vários países, elas enfrentaram preconceito, proibições e falta de apoio para continuar no esporte. Mesmo assim, a modalidade resistiu e cresceu, impulsionada por atletas, treinadoras, torcedoras e torcedores.</p>
+<ul class="grid">
+<li><h3>Futebol de campo</h3>Modalidade mais conhecida, jogada em campo grande, com onze atletas por equipe. É a base de Copas do Mundo e Olimpíadas.</li>
+<li><h3>Futsal</h3>Jogado em quadra, com menos jogadoras por equipe e bola mais pesada. Muito presente nas escolas e na formação de base.</li>
+<li><h3>Futebol de areia</h3>Disputado na areia, com ritmo rápido e muitos gols. Ganhou espaço em competições regionais e internacionais.</li>
+</ul>
+<h3>Linha do tempo</h3>
+<p>Escolha um marco:</p>
+<div class="row" id="tl" role="tablist" aria-label="Marcos da linha do tempo"></div>
+<div class="pn" id="tld" role="tabpanel" aria-live="polite"></div>
+</section>
 
-  <section class="dark-section" id="historia">
-    <div class="container">
-      <div class="section-head"><div class="eyebrow">Uma trajetória de resistência</div><h2>A história do futebol <span class="pink">feminino</span></h2>
-      <p>Mulheres jogam futebol há muitas décadas. Em diferentes países, elas precisaram enfrentar preconceitos, proibições e falta de apoio para continuar praticando o esporte.</p></div>
-      <div class="timeline">
-        <article><strong>Início do século XX</strong><p class="muted">Partidas femininas começaram a ganhar atenção em diferentes lugares do mundo. Mesmo com público interessado, muitas equipes enfrentavam resistência social e institucional.</p></article>
-        <article><strong>1941 — Brasil</strong><p class="muted">O Decreto-Lei nº 3.199 organizou o esporte nacional e seu artigo 54 foi usado para impedir que mulheres praticassem modalidades consideradas incompatíveis com sua natureza. A restrição foi regulamentada em 1965.</p></article>
-        <article><strong>1979 — Brasil</strong><p class="muted">A regulamentação que impedia a prática de futebol por mulheres foi revogada. A revogação, porém, não eliminou imediatamente o preconceito nem garantiu estrutura para as equipes.</p></article>
-        <article><strong>1988 — Torneio experimental da FIFA</strong><p class="muted">A FIFA organizou na China um torneio internacional experimental de futebol feminino, importante passo para a criação de uma competição mundial oficial.</p></article>
-        <article><strong>1991 — Primeira Copa do Mundo Feminina</strong><p class="muted">A primeira edição oficial da Copa do Mundo Feminina da FIFA foi realizada na China, abrindo uma nova etapa para a modalidade.</p></article>
-        <article><strong>2007 — Brasil em destaque</strong><p class="muted">A Seleção Brasileira chegou à final da Copa do Mundo Feminina, conquistando o vice-campeonato. Marta foi um dos grandes destaques daquele torneio.</p></article>
-        <article><strong>2023 — Copa do Mundo ampliada</strong><p class="muted">A Copa do Mundo Feminina, realizada na Austrália e na Nova Zelândia, contou pela primeira vez com 32 seleções.</p></article>
-        <article><strong>2027 — Brasil anfitrião</strong><p class="muted">O Brasil está previsto para sediar a Copa do Mundo Feminina de 2027, um marco para a modalidade na América do Sul.</p></article>
-      </div>
-    </div>
-  </section>
+<section id="conquistas" class="w sec rv" aria-labelledby="h-con">
+<h2 id="h-con">Competições e conquistas importantes</h2>
+<p>Estas são algumas das principais competições que dão visibilidade às atletas e ajudam a profissionalizar a modalidade.</p>
+<div class="grid">
+<div class="card"><h3>Copa do Mundo Feminina</h3>Principal torneio entre seleções, organizado pela FIFA. A 1ª edição foi em 1991; em 2023 passou a ter 32 seleções.</div>
+<div class="card"><h3>Jogos Olímpicos</h3>O futebol feminino entrou no programa olímpico em Atlanta 1996.</div>
+<div class="card"><h3>Campeonato Brasileiro</h3>Competição nacional de clubes organizada pela CBF, que fortalece equipes e revela talentos.</div>
+<div class="card"><h3>Copa América Feminina</h3>Torneio de seleções sul-americanas organizado pela CONMEBOL.</div>
+<div class="card"><h3>UEFA Women's Champions League</h3>Competição europeia de clubes que reúne algumas das equipes mais fortes do continente.</div>
+<div class="card"><h3>Estaduais e base</h3>Competições regionais e de formação ampliam o acesso e criam oportunidades para novas gerações.</div>
+</div>
+<ul class="stats">
+<li><b>1991</b>1ª Copa do Mundo Feminina</li>
+<li><b>32</b>Seleções na Copa de 2023</li>
+<li><b>17</b>Gols de Marta em Mundiais</li>
+<li><b>7</b>Copas disputadas por Formiga</li>
+</ul>
+</section>
 
-  <section id="desigualdade">
-    <div class="container">
-      <div class="section-head"><div class="eyebrow">Um problema que precisa ser discutido</div><h2>Por que o futebol feminino ainda é <span class="pink">desvalorizado?</span></h2>
-      <p>Apesar do crescimento da modalidade, a desigualdade continua aparecendo em vários aspectos do esporte. Não se trata de falta de talento: muitas vezes, trata-se de falta de oportunidade e investimento.</p></div>
-      <div class="grid">
-        <article class="card"><h3>Menos investimento</h3><p>Em muitos contextos, equipes femininas recebem menos recursos para treinamento, viagens, equipamentos, centros de treinamento e formação de base.</p></article>
-        <article class="card"><h3>Diferença salarial</h3><p>As condições de remuneração podem ser muito diferentes entre atletas homens e mulheres. A desigualdade varia conforme país, liga, clube e modalidade de contrato.</p></article>
-        <article class="card"><h3>Pouca cobertura da mídia</h3><p>Durante muito tempo, jogos e conquistas femininas receberam menos espaço em transmissões, jornais, programas esportivos e publicidade.</p></article>
-        <article class="card"><h3>Preconceito e estereótipos</h3><p>Comentários machistas e a ideia equivocada de que futebol seria um esporte apenas masculino ainda afastam meninas dos campos.</p></article>
-        <article class="card"><h3>Estrutura e oportunidades</h3><p>Nem todas as regiões possuem campeonatos de base, campos adequados, profissionais especializados e caminhos acessíveis para a profissionalização.</p></article>
-        <article class="card"><h3>Reconhecimento tardio</h3><p>Muitas atletas precisam alcançar resultados extraordinários para receber a atenção que deveria fazer parte da cobertura esportiva cotidiana.</p></article>
-      </div>
-      <div class="notice" style="margin-top:24px"><strong class="pink">Uma reflexão:</strong> quando meninas têm acesso a campos, treinadoras, campeonatos e incentivo, elas podem desenvolver seu talento. Valorizar o futebol feminino significa oferecer condições justas para que todas as pessoas possam praticar esporte.</div>
-    </div>
-  </section>
+<section id="cotidiano" class="w sec rv" aria-labelledby="h-dia">
+<h2 id="h-dia">O futebol feminino no cotidiano</h2>
+<ul class="grid">
+<li><b>Escola e educação física</b>É nas aulas e nos recreios que muitas meninas têm o primeiro contato com a bola e aprendem que o futebol também é delas.</li>
+<li><b>Campinhos e comunidade</b>Jogos de bairro, rachas e torneios locais mantêm a prática viva, mesmo sem estrutura profissional.</li>
+<li><b>Projetos sociais</b>Iniciativas de esporte e cidadania abrem espaço para meninas treinarem e se desenvolverem.</li>
+<li><b>Categorias de base</b>Equipes sub-15, sub-17 e sub-20 formam novas atletas e criam caminhos para a profissionalização.</li>
+<li><b>Clubes e seleções</b>Times profissionais e seleções nacionais dão visibilidade às jogadoras e inspiram novas gerações.</li>
+<li><b>Torcida</b>Torcedoras e torcedores lotam estádios e redes sociais, mostrando que existe público para o futebol feminino.</li>
+<li><b>Transmissão e mídia</b>Cada jogo transmitido amplia a visibilidade das atletas e atrai patrocínio e investimento.</li>
+<li><b>Arbitragem</b>Mulheres também atuam como árbitras e assistentes em competições nacionais e internacionais.</li>
+<li><b>Comissão técnica</b>Treinadoras, preparadoras físicas, fisioterapeutas e analistas fazem parte do dia a dia do esporte.</li>
+<li><b>Jornalismo esportivo</b>Narradoras, comentaristas e repórteres ajudam a contar e a ampliar as histórias do futebol feminino.</li>
+<li><b>Saúde e bem-estar</b>Praticar futebol traz benefícios físicos e sociais, como disciplina, trabalho em equipe e autoconfiança.</li>
+</ul>
+</section>
 
-  <section class="dark-section" id="jogadoras">
-    <div class="container">
-      <div class="section-head"><div class="eyebrow">Elas fizeram e fazem história</div><h2>Grandes nomes do futebol <span class="pink">feminino</span></h2>
-      <p>Conheça algumas atletas reconhecidas internacionalmente. As posições indicadas são as funções mais associadas às suas carreiras; uma jogadora pode atuar em mais de uma posição conforme a tática da equipe.</p></div>
-      <div class="players-grid">
-        <article class="player"><div class="player-top"><div class="initial">M</div></div><div class="player-body"><h3>Marta</h3><div class="country">Brasil 🇧🇷</div><span class="position">Atacante / meia-atacante</span><p>Nascida em Dois Riachos, Alagoas, em 1986, Marta Vieira da Silva tornou-se um dos maiores nomes da história do futebol. Conhecida como Rainha Marta, destacou-se pela habilidade, velocidade, dribles e capacidade de decidir partidas. Defendeu a Seleção Brasileira em várias Copas do Mundo e é a maior artilheira da história da Copa do Mundo Feminina, com 17 gols.</p><div class="tagline">Destaque: seis participações em Copas do Mundo.</div></div></article>
-        <article class="player"><div class="player-top"><div class="initial">F</div></div><div class="player-body"><h3>Formiga</h3><div class="country">Brasil 🇧🇷</div><span class="position">Volante / meio-campista</span><p>Miraildes Maciel Mota, conhecida como Formiga, nasceu em Salvador, Bahia, em 1978. Construiu uma carreira histórica pela longevidade, liderança e dedicação à Seleção Brasileira. Atuou em sete edições da Copa do Mundo Feminina, recorde entre as jogadoras, e participou de sete edições dos Jogos Olímpicos.</p><div class="tagline">Destaque: referência de resistência e longevidade no esporte.</div></div></article>
-        <article class="player"><div class="player-top"><div class="initial">C</div></div><div class="player-body"><h3>Cristiane</h3><div class="country">Brasil 🇧🇷</div><span class="position">Atacante</span><p>Cristiane Rozeira de Souza Silva nasceu em Osasco, São Paulo, em 1985. É uma das principais artilheiras da história da Seleção Brasileira. Conhecida pela força física, presença na área e finalização, disputou cinco Copas do Mundo e marcou gols importantes em competições internacionais.</p><div class="tagline">Destaque: uma das maiores goleadoras brasileiras em Mundiais.</div></div></article>
-        <article class="player"><div class="player-top"><div class="initial">D</div></div><div class="player-body"><h3>Debinha</h3><div class="country">Brasil 🇧🇷</div><span class="position">Atacante</span><p>Débora Cristiane de Oliveira, conhecida como Debinha, é uma atacante brasileira reconhecida pela velocidade, movimentação e habilidade no um contra um. Construiu carreira em clubes do Brasil e do exterior e tornou-se presença importante na Seleção Brasileira, participando de grandes torneios internacionais.</p><div class="tagline">Destaque: versatilidade e velocidade no ataque.</div></div></article>
-        <article class="player"><div class="player-top"><div class="initial">A</div></div><div class="player-body"><h3>Alexia Putellas</h3><div class="country">Espanha 🇪🇸</div><span class="position">Meio-campista</span><p>Nascida em Mollet del Vallès, na Espanha, em 1994, Alexia é uma das grandes referências do futebol espanhol. Formada em uma trajetória de dedicação ao esporte, ganhou destaque no Barcelona pela visão de jogo, técnica, passes e chegada ao ataque. Foi eleita melhor jogadora do mundo pela Bola de Ouro em 2021 e 2022.</p><div class="tagline">Destaque: duas vezes vencedora da Bola de Ouro feminina.</div></div></article>
-        <article class="player"><div class="player-top"><div class="initial">A</div></div><div class="player-body"><h3>Aitana Bonmatí</h3><div class="country">Espanha 🇪🇸</div><span class="position">Meio-campista</span><p>Aitana Bonmatí nasceu em Sant Pere de Ribes, na Catalunha, em 1998. Desenvolveu sua carreira no Barcelona e tornou-se uma das principais meio-campistas do mundo. É conhecida pela inteligência tática, controle de bola, passes e capacidade de organizar o jogo. Conquistou a Bola de Ouro feminina em 2023, 2024 e 2025.</p><div class="tagline">Destaque: tricampeã da Bola de Ouro feminina.</div></div></article>
-        <article class="player"><div class="player-top"><div class="initial">M</div></div><div class="player-body"><h3>Megan Rapinoe</h3><div class="country">Estados Unidos 🇺🇸</div><span class="position">Atacante / ponta</span><p>Megan Rapinoe nasceu em Redding, Califórnia, em 1985. Foi uma das principais jogadoras da seleção dos Estados Unidos, destacando-se por cruzamentos, criatividade e cobranças de bola parada. Conquistou títulos importantes, incluindo Copas do Mundo, e também ficou conhecida por defender a igualdade de gênero e direitos das atletas.</p><div class="tagline">Destaque: vencedora do prêmio The Best FIFA em 2019.</div></div></article>
-        <article class="player"><div class="player-top"><div class="initial">S</div></div><div class="player-body"><h3>Sam Kerr</h3><div class="country">Austrália 🇦🇺</div><span class="position">Atacante</span><p>Samantha Kerr nasceu em East Fremantle, na Austrália, em 1993. É uma das principais atacantes australianas e destacou-se em clubes de diferentes países. Conhecida pela velocidade, impulsão, movimentação e faro de gol, tornou-se uma referência da seleção australiana e do futebol feminino internacional.</p><div class="tagline">Destaque: capitã e símbolo da seleção australiana.</div></div></article>
-        <article class="player"><div class="player-top"><div class="initial">A</div></div><div class="player-body"><h3>Alex Morgan</h3><div class="country">Estados Unidos 🇺🇸</div><span class="position">Atacante</span><p>Alex Morgan nasceu em San Dimas, Califórnia, em 1989. Ganhou projeção internacional pela seleção dos Estados Unidos, com a qual conquistou a Copa do Mundo em 2015 e 2019. Ficou conhecida pela velocidade, capacidade de finalização e participação em campanhas de divulgação do futebol feminino.</p><div class="tagline">Destaque: bicampeã mundial com os Estados Unidos.</div></div></article>
-      </div>
-    </div>
-  </section>
+<section id="posicoes" class="w sec rv" aria-labelledby="h-pos">
+<h2 id="h-pos">Posições e funções em campo</h2>
+<p>Cada posição tem uma função no time. Escolha uma para saber mais:</p>
+<div class="row" role="tablist" aria-label="Posições em campo">
+<button class="tab" role="tab" aria-selected="true">Goleira</button><button class="tab" role="tab" aria-selected="false">Defesa</button><button class="tab" role="tab" aria-selected="false">Meio-campo</button><button class="tab" role="tab" aria-selected="false">Ataque</button><button class="tab" role="tab" aria-selected="false">Tática</button>
+</div>
+<div class="pn" data-p role="tabpanel">A goleira é a única jogadora que pode usar as mãos dentro da própria área. Ela defende o gol, organiza a defesa e também participa da saída de bola.</div>
+<div class="pn" data-p role="tabpanel" hidden>Zagueiras e laterais marcam as atacantes adversárias, evitam gols e ajudam a iniciar as jogadas. As laterais também costumam apoiar o ataque.</div>
+<div class="pn" data-p role="tabpanel" hidden>As meio-campistas ligam a defesa ao ataque: distribuem passes, marcam, controlam o ritmo do jogo e muitas vezes chegam para finalizar.</div>
+<div class="pn" data-p role="tabpanel" hidden>Atacantes e pontas finalizam as jogadas, criam espaços e pressionam a defesa adversária. São elas que costumam marcar a maior parte dos gols.</div>
+<div class="pn" data-p role="tabpanel" hidden>A formação tática define como o time se organiza em campo, por exemplo 4-3-3 (quatro defensoras, três meio-campistas e três atacantes). A técnica ajusta o esquema conforme as características da equipe e da adversária.</div>
+<p style="margin-top:16px">Uma jogadora pode atuar em mais de uma posição, conforme a tática e o momento do jogo.</p>
+</section>
 
-  <section id="conquistas">
-    <div class="container">
-      <div class="section-head"><div class="eyebrow">Resultados que inspiram</div><h2>Conquistas e competições importantes</h2><p>O futebol feminino possui torneios nacionais e internacionais que ajudam a desenvolver atletas, clubes e seleções.</p></div>
-      <div class="grid">
-        <article class="card"><h3>Copa do Mundo Feminina</h3><p>Principal competição internacional entre seleções, organizada pela FIFA. A primeira edição aconteceu em 1991. Em 2023, o torneio passou a contar com 32 seleções.</p></article>
-        <article class="card"><h3>Jogos Olímpicos</h3><p>O futebol feminino entrou no programa olímpico em Atlanta 1996. A competição reúne seleções de diferentes continentes e tem grande importância esportiva.</p></article>
-        <article class="card"><h3>Campeonato Brasileiro</h3><p>Competição nacional de clubes organizada pela CBF. Ajuda a fortalecer equipes, revelar talentos e ampliar o calendário do futebol feminino no Brasil.</p></article>
-        <article class="card"><h3>Copa América Feminina</h3><p>Torneio entre seleções sul-americanas organizado pela CONMEBOL. É uma das principais competições da modalidade na América do Sul.</p></article>
-        <article class="card"><h3>UEFA Women's Champions League</h3><p>Competição europeia de clubes que reúne algumas das equipes mais fortes do continente e atrai atenção internacional.</p></article>
-        <article class="card"><h3>Campeonatos estaduais e de base</h3><p>Competições regionais e categorias de formação são fundamentais para ampliar o acesso e criar oportunidades para novas gerações.</p></article>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>1991</b><span>1ª Copa do Mundo Feminina</span></div>
-        <div class="stat"><b>32</b><span>Seleções na Copa de 2023</span></div>
-        <div class="stat"><b>17</b><span>Gols de Marta em Mundiais</span></div>
-        <div class="stat"><b>7</b><span>Copas disputadas por Formiga</span></div>
-      </div>
-      <p class="muted" style="font-size:.8rem;margin-top:12px">Dados históricos referentes às edições e recordes citados nas fontes consultadas.</p>
-    </div>
-  </section>
+<section id="jogadoras" class="w sec rv" aria-labelledby="h-jog">
+<h2 id="h-jog">Grandes nomes do futebol feminino</h2>
+<p>Atletas reconhecidas internacionalmente. As posições são as mais associadas às carreiras delas; uma jogadora pode atuar em mais de uma, conforme a tática.</p>
+<div class="row" id="pf" role="group" aria-label="Filtrar por país"></div>
+<div class="grid" id="pg"></div>
+</section>
 
-  <section class="dark-section" id="curiosidades">
-    <div class="container">
-      <div class="section-head"><div class="eyebrow">Você sabia?</div><h2>Curiosidades sobre o futebol feminino</h2><p>Alguns fatos ajudam a entender a dimensão e a importância da modalidade.</p></div>
-      <div class="faq">
-        <details><summary>Quando aconteceu a primeira Copa do Mundo Feminina?</summary><p>Em 1991, na China. Os Estados Unidos foram os campeões da primeira edição.</p></details>
-        <details><summary>Quem é a maior artilheira da Copa do Mundo Feminina?</summary><p>Marta, do Brasil, com 17 gols marcados em seis edições do torneio.</p></details>
-        <details><summary>Por que Formiga é tão importante?</summary><p>Ela participou de sete edições da Copa do Mundo Feminina, entre 1995 e 2019, um recorde na competição.</p></details>
-        <details><summary>O futebol feminino tem as mesmas regras básicas?</summary><p>Sim. As regras fundamentais são as mesmas do futebol praticado por homens: dois tempos, gols, impedimento, faltas, cartões e demais regras do jogo. O que pode mudar são regulamentos específicos de cada competição.</p></details>
-        <details><summary>O que pode ajudar a modalidade a crescer?</summary><p>Mais investimento, formação de base, calendário estável, transmissão dos jogos, patrocínio, estrutura profissional, respeito e oportunidades iguais.</p></details>
-        <details><summary>Por que é importante falar sobre futebol feminino nas escolas?</summary><p>Porque a escola pode combater estereótipos, incentivar a participação de meninas no esporte e ensinar que talento e interesse não dependem de gênero.</p></details>
-      </div>
-    </div>
-  </section>
+<section id="desigualdade" class="w sec rv" aria-labelledby="h-des">
+<h2 id="h-des">Desigualdade, desafios e respeito</h2>
+<p>Apesar do crescimento da modalidade, a desigualdade persiste. Não é falta de talento: é falta de oportunidade e investimento.</p>
+<details><summary>Menos investimento</summary><p>Equipes femininas costumam receber menos recursos para treino, viagens, equipamentos e formação de base.</p></details>
+<details><summary>Diferença salarial</summary><p>A remuneração pode variar muito entre atletas homens e mulheres, conforme país, liga e clube.</p></details>
+<details><summary>Pouca cobertura da mídia</summary><p>Por muito tempo, jogos e conquistas femininas tiveram menos espaço em transmissões, jornais e publicidade.</p></details>
+<details><summary>Preconceito e estereótipos</summary><p>Comentários machistas e a ideia de que futebol é "coisa de homem" ainda afastam meninas dos campos.</p></details>
+<details><summary>Estrutura e oportunidades</summary><p>Nem toda região tem campeonatos de base, campos adequados e caminhos para a profissionalização.</p></details>
+<details><summary>Reconhecimento tardio</summary><p>Muitas atletas precisam de resultados extraordinários para receber a atenção que deveria ser cotidiana.</p></details>
+<details><summary>Calendário e estabilidade na carreira</summary><p>Em muitos lugares, os campeonatos são curtos e os contratos instáveis, o que dificulta viver apenas do futebol e planejar a carreira.</p></details>
+<details><summary>Respeito dentro e fora de campo</summary><p>Assédio, ofensas e discriminação não fazem parte do esporte. Atletas, árbitras, treinadoras e torcedoras têm direito a um ambiente seguro e respeitoso.</p></details>
+<h3 style="margin-top:28px">Como valorizar o futebol feminino</h3>
+<ul>
+<li>Assista aos jogos, no estádio ou na transmissão, e acompanhe as competições.</li>
+<li>Compartilhe resultados e histórias de atletas nas redes sociais.</li>
+<li>Apoie escolinhas, projetos sociais e times da sua cidade.</li>
+<li>Respeite as atletas e combata comentários machistas.</li>
+<li>Incentive meninas a jogar, treinar, apitar, narrar e comandar equipes.</li>
+</ul>
+<p class="note"><strong>Uma reflexão:</strong> quando meninas têm acesso a campos, treinadoras, campeonatos e incentivo, o talento aparece. Valorizar o futebol feminino é oferecer condições justas para todas as pessoas praticarem esporte.</p>
+</section>
 
-  <section>
-    <div class="container">
-      <div class="notice"><h2 style="margin-bottom:10px">O futebol é de todas! <span class="pink">🩷</span></h2><p>Valorizar o futebol feminino é reconhecer histórias, talentos e conquistas. É garantir que meninas possam sonhar em ser jogadoras, treinadoras, árbitras, jornalistas esportivas e ocupar todos os espaços do esporte.</p></div>
-    </div>
-  </section>
-  
+<section id="futuro" class="w sec rv" aria-labelledby="h-fut">
+<h2 id="h-fut">O futuro do futebol feminino</h2>
+<div class="two">
+<div class="card"><h3>Já observado</h3><ul><li>Copa do Mundo Feminina ampliada para 32 seleções em 2023.</li><li>Mais clubes estruturando equipes femininas e categorias de base.</li><li>Crescimento de transmissões, patrocínios e público nos estádios.</li><li>O Brasil foi escolhido para sediar a Copa do Mundo Feminina de 2027.</li></ul></div>
+<div class="card"><h3>Possibilidades (especulação)</h3><ul><li>Campeonatos nacionais mais fortes e com calendário estável.</li><li>Salários e condições de trabalho mais equilibrados.</li><li>Mais mulheres como treinadoras, árbitras e dirigentes.</li><li>Públicos maiores e mais transmissões em canais abertos.</li><li>Mais meninas começando a jogar desde cedo, em todas as regiões.</li></ul></div>
+</div>
+<p style="margin-top:16px">Previsões não são fatos: acompanhe o tema em fontes confiáveis.</p>
+<p class="note"><strong>O futebol é de todas!</strong> Meninas podem sonhar em ser jogadoras, treinadoras, árbitras e jornalistas esportivas, ocupando todos os espaços do esporte.</p>
+</section>
+
+<section id="glossario" class="w sec rv" aria-labelledby="h-gl">
+<h2 id="h-gl">Glossário do futebol</h2>
+<label for="gs">Pesquisar termo</label><br><input id="gs" type="search" placeholder="Ex.: impedimento">
+<div class="grid" id="gl"></div>
+</section>
+
+<section id="faq" class="w sec rv" aria-labelledby="h-faq">
+<h2 id="h-faq">Curiosidades e perguntas frequentes</h2>
+<details><summary>Quando aconteceu a primeira Copa do Mundo Feminina?</summary><p>Em 1991, na China. Os Estados Unidos foram campeões.</p></details>
+<details><summary>Quem é a maior artilheira da Copa do Mundo Feminina?</summary><p>Marta, do Brasil, com 17 gols em seis edições.</p></details>
+<details><summary>Por que Formiga é tão importante?</summary><p>Ela disputou sete edições da Copa do Mundo Feminina, entre 1995 e 2019, um recorde.</p></details>
+<details><summary>O futebol feminino tem as mesmas regras básicas?</summary><p>Sim: dois tempos, gols, impedimento, faltas e cartões. Só os regulamentos de cada competição podem mudar.</p></details>
+<details><summary>O que pode ajudar a modalidade a crescer?</summary><p>Investimento, formação de base, calendário estável, transmissão dos jogos, patrocínio, estrutura profissional e oportunidades iguais.</p></details>
+<details><summary>Por que falar de futebol feminino nas escolas?</summary><p>Porque a escola combate estereótipos e mostra que talento e interesse não dependem de gênero.</p></details>
+</section>
+
+<section id="quiz" class="w sec rv" aria-labelledby="h-quiz">
+<h2 id="h-quiz">Quiz: teste o que você aprendeu</h2>
+<div class="pn" id="qz"></div>
+</section>
+
+<section id="fontes" class="w sec rv" aria-labelledby="h-fn">
+<h2 id="h-fn">Fontes e referências</h2>
+<ul>
+<li><a href="https://www.fifa.com/pt/tournaments/womens/womensworldcup" rel="noopener" target="_blank">FIFA: Copa do Mundo Feminina</a></li>
+<li><a href="https://www.cbf.com.br/" rel="noopener" target="_blank">CBF: Confederação Brasileira de Futebol</a></li>
+<li><a href="https://www.conmebol.com/" rel="noopener" target="_blank">CONMEBOL: Copa América Feminina</a></li>
+<li><a href="https://olympics.com/" rel="noopener" target="_blank">Comitê Olímpico Internacional</a></li>
+<li><a href="https://www.uefa.com/womenschampionsleague/" rel="noopener" target="_blank">UEFA Women's Champions League</a></li>
+</ul>
+</section>
 </main>
-<footer><div class="container"><p><strong class="pink">FUTEBOL DELAS</strong> — Informação, respeito e representatividade.</p><p>Projeto acadêmico informativo. Desenvolvido com HTML, CSS e JavaScript.</p><p>© <span id="year"></span> Futebol Delas</p></div></footer>
-<a class="toplink" href="#inicio" aria-label="Voltar ao topo">↑</a>
-<script>
-  const menuBtn = document.getElementById('menuBtn');
-  const menu = document.getElementById('menu');
-  menuBtn.addEventListener('click', () => {
-    const opened = menu.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', opened);
-  });
-  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    menu.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-  }));
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
+<footer><div class="w">© <span id="yr">2026</span> Futebol Delas. Projeto acadêmico informativo.</div></footer>
+<button class="btn" id="top" aria-label="Voltar ao topo">↑</button>
+<script src="js/script.js"></script>
 </body>
 </html>
