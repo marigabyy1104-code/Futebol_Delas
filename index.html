@@ -4,14 +4,61 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Futebol Delas: informação, história, conquistas e representatividade no futebol feminino.">
-  <meta name="theme-color" content="#090909">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Futebol Delas">
-  <meta property="og:description" content="A força também entra em campo.">
-  <meta property="og:locale" content="pt_BR">
   <title>Futebol Delas | A força também entra em campo</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root{--bg:#090909;--panel:#141414;--panel2:#1c1c1c;--pink:#ff3f9b;--pink2:#ff78b8;--white:#f7f4f6;--muted:#b9b2b7;--line:#30252c}
+    *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);line-height:1.7}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(9,9,9,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{font-weight:900;font-size:1.35rem;letter-spacing:1px}.logo span{color:var(--pink)}
+    nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+    nav a{font-size:.9rem;color:#e7dfe4;transition:.2s}nav a:hover{color:var(--pink)}
+    .menu-btn{display:none;background:none;color:white;border:1px solid var(--pink);padding:8px 12px;border-radius:8px}
+    .hero{min-height:570px;display:flex;align-items:center;background:radial-gradient(ellipse at 80% 45%,#4b1230 0%,#1b0c14 30%,#090909 70%);border-bottom:1px solid var(--line)}
+    .hero-content{max-width:760px;padding:90px 0}
+    .eyebrow{color:var(--pink2);font-size:.8rem;font-weight:bold;letter-spacing:3px;text-transform:uppercase}
+    h1{font-size:clamp(2.8rem,7vw,5.8rem);line-height:1.02;margin:18px 0}
+    h1 span,.pink{color:var(--pink)}
+    .hero p{font-size:1.12rem;color:#d4cbd1;max-width:650px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-block;padding:12px 21px;border-radius:7px;font-weight:bold;border:1px solid var(--pink);transition:.2s}
+    .btn.primary{background:var(--pink);color:#12070d}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+    section{padding:82px 0;scroll-margin-top:75px}
+    .section-head{max-width:760px;margin-bottom:34px}
+    .section-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:9px 0 14px}
+    .section-head p,.muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:23px}
+    .card h3{margin:8px 0;color:var(--white);font-size:1.18rem}
+    .card p{color:var(--muted);font-size:.95rem}
+    .number{font-size:2rem;font-weight:900;color:var(--pink)}
+    .dark-section{background:#101010;border-top:1px solid #211a1f;border-bottom:1px solid #211a1f}
+    .timeline{border-left:2px solid var(--pink);margin-left:8px;padding-left:25px;display:grid;gap:24px}
+    .timeline article{position:relative}.timeline article:before{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:var(--pink);left:-32px;top:8px}
+    .timeline strong{color:var(--pink2);font-size:1.05rem}
+    .players-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .player{background:linear-gradient(145deg,#1a1518,#111);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+    .player-top{height:110px;background:linear-gradient(120deg,#501333,#171017);display:flex;align-items:center;justify-content:center}
+    .initial{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#090909;border:2px solid var(--pink);color:var(--pink);font-size:1.5rem;font-weight:900}
+    .player-body{padding:20px}.player-body h3{font-size:1.2rem}.country{color:var(--pink2);font-size:.82rem;font-weight:bold}
+    .position{display:inline-block;margin:9px 0;padding:4px 9px;background:#321326;color:#ff9ac8;border-radius:20px;font-size:.78rem}
+    .player-body p{font-size:.91rem;color:var(--muted)}
+    .tagline{font-size:.83rem;color:#e9dce4;margin-top:12px}
+    .notice{border-left:4px solid var(--pink);background:#1b1117;padding:22px;border-radius:0 10px 10px 0;color:#e8dce3}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+    .stat{background:#171217;border:1px solid var(--line);padding:20px;border-radius:10px;text-align:center}
+    .stat b{display:block;font-size:1.8rem;color:var(--pink)}
+    .faq details{background:var(--panel);border:1px solid var(--line);padding:17px 20px;border-radius:9px;margin:10px 0}
+    .faq summary{cursor:pointer;font-weight:bold}.faq details p{color:var(--muted);padding-top:12px}
+    .sources li{margin:10px 0;color:var(--muted)}.sources a{color:var(--pink2);text-decoration:underline}
+    footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.88rem}
+    .toplink{position:fixed;right:18px;bottom:18px;background:var(--pink);color:#160810;padding:10px 14px;border-radius:50%;font-weight:bold}
+    @media(max-width:850px){.grid,.players-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}nav{gap:12px}}
+    @media(max-width:620px){.nav{min-height:68px}.menu-btn{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;background:#0b0b0b;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}nav.open{display:flex}.grid,.players-grid{grid-template-columns:1fr}.hero{min-height:500px}.hero-content{padding:70px 0}section{padding:62px 0}}
+  </style>
 </head>
 <body>
 <header>
@@ -20,7 +67,7 @@
     <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰ Menu</button>
     <nav id="menu">
       <a href="#sobre">Sobre</a><a href="#historia">História</a><a href="#desigualdade">Desigualdade</a>
-      <a href="#jogadoras">Jogadoras</a><a href="#conquistas">Conquistas</a><a href="#curiosidades">Curiosidades</a>
+      <a href="#jogadoras">Jogadoras</a><a href="#conquistas">Conquistas</a><a href="#curiosidades">Curiosidades</a><a href="#fontes">Fontes</a>
     </nav>
   </div>
 </header>
@@ -138,10 +185,22 @@
       <div class="notice"><h2 style="margin-bottom:10px">O futebol é de todas! <span class="pink">🩷</span></h2><p>Valorizar o futebol feminino é reconhecer histórias, talentos e conquistas. É garantir que meninas possam sonhar em ser jogadoras, treinadoras, árbitras, jornalistas esportivas e ocupar todos os espaços do esporte.</p></div>
     </div>
   </section>
+  
 </main>
-
 <footer><div class="container"><p><strong class="pink">FUTEBOL DELAS</strong> — Informação, respeito e representatividade.</p><p>Projeto acadêmico informativo. Desenvolvido com HTML, CSS e JavaScript.</p><p>© <span id="year"></span> Futebol Delas</p></div></footer>
 <a class="toplink" href="#inicio" aria-label="Voltar ao topo">↑</a>
-<script src="js/script.js"></script>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const menu = document.getElementById('menu');
+  menuBtn.addEventListener('click', () => {
+    const opened = menu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', opened);
+  });
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    menu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
